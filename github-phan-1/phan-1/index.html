@@ -1196,10 +1196,10 @@ async function shrinkBill(file) {
   try { const bmp = await createImageBitmap(file); const s = Math.min(1, 1600 / Math.max(bmp.width, bmp.height)); const cv = document.createElement("canvas"); cv.width = Math.round(bmp.width * s); cv.height = Math.round(bmp.height * s); cv.getContext("2d").drawImage(bmp, 0, 0, cv.width, cv.height); const b = await new Promise(r => cv.toBlob(r, "image/jpeg", .85)); return b && b.size < file.size ? new File([b], "bill.jpg", { type: "image/jpeg" }) : file; } catch (e) { return file; }
 }
 const fileToBase64 = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1] || ""); r.onerror = rej; r.readAsDataURL(f); });
-async function emailOrder(subject, code, fields, file, items) {
+async function emailOrder(subject, code, fields, file, items, order) {
   if (!SCRIPT_URL) return false;
   try {
-    const payload = { subject, code, fields, items: items || [] };
+    const payload = { subject, code, fields, items: items || [], order: order || null };
     if (file) { payload.billBase64 = await fileToBase64(file); payload.billType = file.type || "image/jpeg"; payload.billName = "bill-" + code + (/png/.test(file.type) ? ".png" : /hei/.test(file.type) ? ".heic" : ".jpg"); }
     await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
     return true;
@@ -1353,7 +1353,12 @@ function placeOrder() {
       const billFile = bill ? await shrinkBill(bill) : null;
       const items = t.items.filter(x => !x.ord).map(x => ({ sku: x.sku, color: x.p.colors[x.ci][0], size: x.p.sizes[x.si], q: x.q }));
       // 1) Gửi email + trừ tồn kho qua Google Apps Script (kênh chính)
-      const mailed = await emailOrder(`👗 Đơn mới #${code} – ${d.name} – ${payNow ? "đã CK " + vnd(payNow) : "COD " + vnd(c.grand)}`, code, fields, billFile, items);
+      const order = { code, name: d.name, phone: d.phone, social: d.social, addr: d.addr, city: d.city,
+        ship: SHIPS[ship][0], shipFee: ship === "fast" ? "Theo giá app (báo sau)" : ship === "std" ? "Freeship" : vnd(c.shipAdd),
+        pay: mode === "full" ? "ĐÃ CK FULL" : mode === "deposit" ? "ĐÃ CỌC 50%" : "COD", paid: payNow, remain: Math.max(0, c.grand - payNow), remainNote: ship === "fast" ? "+ phí hoả tốc" : "",
+        codFee: c.codFee || 0, goods: t.total, disc: c.disc || 0, promo: c.code || "", total: c.grand, ck: payNow ? ck : "",
+        items: itemLines.replace(/^• /gm, ""), hasOrder: t.items.some(x => x.ord), note: d.note || "" };
+      const mailed = await emailOrder(`👗 Đơn mới #${code} – ${d.name} – ${payNow ? "đã CK " + vnd(payNow) : "COD " + vnd(c.grand)}`, code, fields, billFile, items, order);
       // 2) Lưu thêm vào Netlify Forms nếu có (không bắt buộc – lỗi thì bỏ qua)
       let saved = false;
       try {
