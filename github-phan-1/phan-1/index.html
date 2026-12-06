@@ -569,7 +569,7 @@ const TIKTOK_USER = "maschala.macha"; // tên TikTok, không có @
 const ORDER_DAYS = "5–7";            // hết hàng sẵn → đặt order, có hàng sau bấy nhiêu ngày
 const SHIP_SAMEDAY = 10000;          // giao trong ngày nội thành HCM: phí ship 10k
 const COD_FAST_FEE = 5000;           // hoả tốc / trong ngày + COD: phí thu hộ
-const BANK = { bank: "BIDV", acc: "8824758633", owner: "NGUYEN MINH TRANG" };
+const BANK = { bank: "STB", name: "Sacombank", acc: "060147587778", owner: "NGUYEN THU HA" };
 const MAIL_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwmnme3vyZEKmhCkLxVaUToazneO7WPMSV7IE6WvMRfv2UrnG8NBg_BHghzd8kcioVPOw/exec";
 // Link Apps Script gắn với Google Sheet tồn kho (đọc tồn kho + trừ kho + gửi mail). Có link này thì web dùng nó thay cho MAIL_SCRIPT_URL.
 const STOCK_URL = "https://script.google.com/macros/s/AKfycbwmnme3vyZEKmhCkLxVaUToazneO7WPMSV7IE6WvMRfv2UrnG8NBg_BHghzd8kcioVPOw/exec";
@@ -1171,7 +1171,7 @@ const POLICY_HTML = () => `<div class="policy">
 </div>`;
 function info(kind) {
   const T = {
-    ship: ["Giao hàng & thanh toán", `<ul style="padding-left:18px;line-height:1.9"><li><b>Hàng có sẵn:</b> giao 2–4 ngày. Thanh toán COD (khi nhận hàng) hoặc chuyển khoản.</li><li><b>Hàng order:</b> có hàng sau 5–7 ngày. Cọc 50% giá trị đơn hoặc chuyển khoản full.</li><li>Đơn có cả hàng sẵn và hàng order sẽ thanh toán theo hàng order.</li><li><b>Giao tiêu chuẩn:</b> miễn phí ship.</li><li><b>Nội thành TP.HCM:</b> giao hoả tốc (phí theo giá book app) hoặc giao trong ngày (phí ship 10.000đ). Chọn COD với 2 cách này thêm 5.000đ phí thu hộ.</li><li>Shop ở Bình Thạnh, TP.HCM.</li><li>Chuyển khoản: BIDV · ${BANK.acc} · ${BANK.owner}. Nội dung: ID TikTok hoặc tên Instagram.</li></ul>`],
+    ship: ["Giao hàng & thanh toán", `<ul style="padding-left:18px;line-height:1.9"><li><b>Hàng có sẵn:</b> giao 2–4 ngày. Thanh toán COD (khi nhận hàng) hoặc chuyển khoản.</li><li><b>Hàng order:</b> có hàng sau 5–7 ngày. Cọc 50% giá trị đơn hoặc chuyển khoản full.</li><li>Đơn có cả hàng sẵn và hàng order sẽ thanh toán theo hàng order.</li><li><b>Giao tiêu chuẩn:</b> miễn phí ship.</li><li><b>Nội thành TP.HCM:</b> giao hoả tốc (phí theo giá book app) hoặc giao trong ngày (phí ship 10.000đ). Chọn COD với 2 cách này thêm 5.000đ phí thu hộ.</li><li>Shop ở Bình Thạnh, TP.HCM.</li><li>Chuyển khoản: ${BANK.name} · ${BANK.acc} · ${BANK.owner}. Nội dung: ID TikTok hoặc tên Instagram.</li></ul>`],
     policy: ["Chính sách đổi trả & hoàn tiền", POLICY_HTML()],
     receive: ["Lưu ý khi nhận hàng", `<p style="line-height:1.8">Vui lòng <b>quay video kỹ, liên tục</b> từ lúc mở gói hàng đến khi kiểm tra xong sản phẩm. <b>Không cắt ghép clip</b> để shop có căn cứ hỗ trợ nếu sản phẩm bị lỗi hoặc giao nhầm.</p>`]
   }[kind];
@@ -1311,7 +1311,7 @@ function placeOrder() {
     <div class="paystep">
       <div class="st-h"><b>1</b>Quét mã để ${mode === "deposit" ? "chuyển cọc 50%" : "chuyển khoản full"}</div>
       <div class="qr-wrap"><div class="qr" id="qrBox"></div>
-        <dl class="bank"><dt>Ngân hàng</dt><dd>BIDV</dd><dt>Số tài khoản</dt><dd>${BANK.acc}</dd><dt>Chủ tài khoản</dt><dd>${BANK.owner}</dd><dt>Số tiền</dt><dd class="amt">${vnd(payNow)}</dd><dt>Nội dung CK</dt><dd><span class="pill">${esc(ck)}</span></dd></dl></div>
+        <dl class="bank"><dt>Ngân hàng</dt><dd>${BANK.name}</dd><dt>Số tài khoản</dt><dd>${BANK.acc}</dd><dt>Chủ tài khoản</dt><dd>${BANK.owner}</dd><dt>Số tiền</dt><dd class="amt">${vnd(payNow)}</dd><dt>Nội dung CK</dt><dd><span class="pill">${esc(ck)}</span></dd></dl></div>
       <p class="tiny">Mã QR đã điền sẵn số tiền và nội dung, chỉ cần quét bằng app ngân hàng và xác nhận.</p>
     </div>
     <div class="paystep">
