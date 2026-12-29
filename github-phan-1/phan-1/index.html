@@ -104,7 +104,37 @@
   .badges{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:5px;z-index:2}
   .bdg{font-size:10.5px;font-weight:700;letter-spacing:1px;padding:4px 8px;background:var(--paper);text-transform:uppercase}
   .bdg.new{background:var(--ink);color:#fff}
-  .bdg.sale{background:var(--sale);color:#fff}
+  .bdg.sale{background:#E3242B;color:#fff;font-size:15px;font-weight:800;letter-spacing:.5px;padding:7px 10px;border-radius:0 0 10px 0;box-shadow:0 3px 10px rgba(227,36,43,.35);animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  .save{font-size:12px;font-weight:600;color:#E3242B;margin-top:2px}
+  .price .now.sale{color:#E3242B;font-size:16px;font-weight:800}
+  .promo.hot{background:linear-gradient(90deg,#B3121A,#E3242B,#B3121A);color:#fff;font-size:14px;font-weight:500;padding:10px 0;overflow:hidden;cursor:pointer;letter-spacing:.3px}
+  .promo.hot b{font-weight:800}
+  .promo.hot .pcode{background:#FFE36E;color:#7A0D12;padding:2px 8px;border-radius:4px;letter-spacing:1px}
+  .promo .dot{font-style:normal;margin:0 18px;opacity:.7}
+  .mq{display:flex;width:max-content;animation:mq 28s linear infinite}
+  .mq span{white-space:nowrap;padding-right:0}
+  .promo.hot:hover .mq{animation-play-state:paused}
+  @keyframes mq{to{transform:translateX(-50%)}}
+  #saleSec{margin-top:34px}
+  .sale-hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+    background:radial-gradient(circle at 85% 20%,rgba(255,227,110,.35),transparent 40%),linear-gradient(120deg,#9E0F16 0%,#E3242B 55%,#FF5A4E 100%);color:#fff;padding:34px 40px;border-radius:18px;margin-bottom:22px;box-shadow:0 14px 34px rgba(179,18,26,.25)}
+  .sale-hero::after{content:"SALE";position:absolute;right:-10px;bottom:-40px;font-size:170px;font-weight:900;letter-spacing:-6px;color:rgba(255,255,255,.08);pointer-events:none;font-family:inherit}
+  .sh-l{position:relative;z-index:1}
+  .sh-kick{display:inline-block;font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:700;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px}
+  .sale-hero h2{font-size:46px;line-height:1.05;margin:12px 0 8px;color:#fff}
+  .sale-hero h2 b{color:#FFE36E;font-size:64px;font-weight:900;display:inline-block;animation:pulse 2s ease-in-out infinite;text-shadow:0 4px 18px rgba(0,0,0,.18)}
+  .sale-hero p{font-size:15px;opacity:.92;margin:0 0 18px}
+  .sh-btn{background:#FFE36E;color:#7A0D12;font-weight:800;font-size:15px;padding:13px 26px;border-radius:30px;box-shadow:0 6px 16px rgba(0,0,0,.18);transition:transform .2s}
+  .sh-btn:hover{transform:translateY(-2px)}
+  .sh-ticket{position:relative;z-index:1;background:#fff;color:#7A0D12;border-radius:14px;padding:16px 26px;text-align:center;border:2px dashed #E3242B;outline:6px solid rgba(255,255,255,.25);min-width:220px}
+  .sh-ticket small{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#B3121A}
+  .sh-ticket b{display:block;font-size:30px;font-weight:900;letter-spacing:2px;margin:4px 0}
+  .sh-ticket span{font-size:13px}
+  .pinfo2 .pr .pd-off{font-style:normal;background:#E3242B;color:#fff;font-size:15px;font-weight:800;padding:4px 10px;border-radius:6px;align-self:center}
+  .pinfo2 .pr .pd-save{font-size:14px;color:#E3242B;font-weight:600;flex-basis:100%;margin-top:-4px}
+  .pinfo2 .pr{flex-wrap:wrap}
+  @media (max-width:700px){.sale-hero{padding:26px 22px}.sale-hero h2{font-size:32px}.sale-hero h2 b{font-size:46px}.sale-hero::after{font-size:110px}.sh-ticket{width:100%}.promo.hot{font-size:13px}}
   .bdg.order{background:#E9DCCB;color:#6B4A2F}
   .bdg.out{background:#B9B0A6;color:#fff}
   .quick{position:absolute;left:0;right:0;bottom:0;z-index:2;background:rgba(255,255,255,.94);padding:10px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;transform:translateY(100%);transition:transform .25s}
@@ -467,6 +497,11 @@
     <div class="perk"><i>🎥</i><div><b>Quay video khi nhận</b><span>Để được hỗ trợ nếu lỗi</span></div></div>
   </div>
 
+  <section class="wrap" id="saleSec">
+    <div class="sale-hero" id="saleHero"></div>
+    <div class="grid" id="saleGrid"></div>
+  </section>
+
   <section class="wrap" id="catSec">
     <div class="sec-head"><div><h2>Danh mục</h2><p>Chọn nhanh theo kiểu dáng</p></div></div>
     <div class="cats" id="cats"></div>
@@ -482,10 +517,6 @@
     <div class="collections" id="collections"></div>
   </section>
 
-  <section class="wrap" id="saleSec">
-    <div class="sec-head"><div><h2>Đang giảm giá</h2><p>Giá tốt trong tuần</p></div><button class="link" data-go="sale">Xem tất cả</button></div>
-    <div class="grid" id="saleGrid"></div>
-  </section>
 
   <section class="wrap" id="shop">
     <div class="shop">
@@ -823,6 +854,14 @@ function renderHero() {
 }
 function showSlide(i) { slideI = i; $$(".slide").forEach((s, j) => s.classList.toggle("on", j === i)); $$(".dots button").forEach((b, j) => b.classList.toggle("on", j === i)); }
 
+const PROMO_DEFAULT = "Hàng có sẵn giao 2–4 ngày · Hết hàng đặt order 5–7 ngày · HCM có giao hoả tốc &amp; trong ngày";
+function renderPromoBar(maxPct) {
+  const el = $(".promo"); if (!el) return; const b = PROMOS.find(x => x.banner && x.note);
+  const msg = [b ? `🎁 ${esc(b.note)} – nhập mã <b class="pcode">${esc(b.code)}</b>` : "", maxPct ? `🔥 SALE đến <b>-${maxPct}%</b> – <u>Xem ngay</u>` : "", "🚚 Freeship giao tiêu chuẩn"].filter(Boolean);
+  if (!b && !maxPct) { el.className = "promo"; el.innerHTML = PROMO_DEFAULT; el.removeAttribute("data-go"); return; }
+  el.className = "promo hot"; if (maxPct) el.dataset.go = "sale";
+  const one = msg.join('<i class="dot">✦</i>'); el.innerHTML = `<div class="mq"><span>${one}<i class="dot">✦</i></span><span aria-hidden="true">${one}<i class="dot">✦</i></span></div>`;
+}
 function renderHome() {
   $("#catSec").style.display = CATS.length > 1 ? "" : "none";   // chỉ 1 danh mục thì ẩn mục này
   const nC = Math.min(CATS.length, 5);
@@ -838,9 +877,16 @@ function renderHome() {
   $("#newSub").textContent = news.length ? "Những thiết kế vừa lên kệ" : "Những mẫu được yêu thích";
   $("#newGrid").innerHTML = (news.length ? news : P).slice(0, 8).map(card).join("");
   $("#newMore").dataset.go = news.length ? "new" : "all";
-  const sales = P.filter(p => p.sale);
+  const sales = P.filter(p => p.sale).sort((a, b) => pct(b) - pct(a));
   $("#saleSec").style.display = sales.length ? "" : "none";
   $("#saleGrid").innerHTML = sales.slice(0, 4).map(card).join("");
+  const maxPct = sales.length ? Math.max(...sales.map(pct)) : 0, code = PROMOS.find(x => x.banner) || PROMOS[0];
+  $("#saleHero").innerHTML = sales.length ? `<div class="sh-l"><span class="sh-kick">✦ Maschala Sale ✦</span>
+      <h2>Giảm đến <b>-${maxPct}%</b></h2>
+      <p>${sales.length} mẫu đang giảm giá · Số lượng có hạn, hết là thôi!</p>
+      <button class="sh-btn" data-go="sale">Săn sale ngay →</button></div>
+    ${code ? `<div class="sh-ticket"><small>Nhập mã giảm thêm</small><b>${esc(code.code)}</b><span>${code.type === "pct" ? "Giảm " + code.value + "%" : "Giảm " + vnd(code.value)}${code.min ? " · đơn từ " + vnd(code.min) : ""}${code.exp ? " · đến " + esc(code.exp) : ""}</span></div>` : ""}` : "";
+  renderPromoBar(sales.length ? maxPct : 0);
   $("#colSec").style.display = COLLECTIONS.length ? "" : "none";
   $("#collections").innerHTML = COLLECTIONS.map(c => `<div class="col" style="background:${c.bg}" data-col="${c.id}">${garment(c.shape, c.color, "")}<div><span>${c.note}</span><h3>${c.name}</h3><span style="text-decoration:underline">Xem bộ sưu tập</span></div></div>`).join("");
 }
@@ -858,7 +904,7 @@ function card(p) {
     </div>
     <div class="sws">${p.colors.map((c, i) => `<button class="sw ${i === ci ? "on" : ""}" style="background:${swatchBg(c)}" data-sw="${p.sku}|${i}" title="${esc(c[0])}" aria-label="${esc(c[0])}"></button>`).join("")}<em>${p.colors.length} màu</em></div>
     <div class="pname" data-view="${p.sku}">${esc(p.name)}</div>
-    <div class="price"><span class="now ${p.sale ? "sale" : ""}">${varied(p) ? "Từ " : ""}${vnd(now(p))}</span>${strike(p, minCi(p)) ? `<s>${vnd(strike(p, minCi(p)))}</s>` : ""}</div>
+    <div class="price"><span class="now ${p.sale ? "sale" : ""}">${varied(p) ? "Từ " : ""}${vnd(now(p))}</span>${strike(p, minCi(p)) ? `<s>${vnd(strike(p, minCi(p)))}</s>` : ""}</div>${strike(p, minCi(p)) ? `<div class="save">Tiết kiệm ${vnd(strike(p, minCi(p)) - now(p))}</div>` : ""}
   </article>`;
 }
 
@@ -1023,7 +1069,7 @@ function mediaList(p, ci) {
 function paintPD() {
   const { p, ci, si } = PD;
   if ($("#cName")) $("#cName").textContent = p.colors[ci][0];
-  $("#pdPrice").innerHTML = `<span>${vnd(unit(p, ci))}</span>${strike(p, ci) ? `<s>${vnd(strike(p, ci))}</s>` : ""}`;
+  $("#pdPrice").innerHTML = `<span>${vnd(unit(p, ci))}</span>${strike(p, ci) ? `<s>${vnd(strike(p, ci))}</s><em class="pd-off">-${Math.round((1 - unit(p, ci) / strike(p, ci)) * 100)}%</em><small class="pd-save">Tiết kiệm ${vnd(strike(p, ci) - unit(p, ci))}</small>` : ""}`;
   if ($("#pdColors")) $("#pdColors").innerHTML = p.colors.map((c, i) => `<button class="${i === ci ? "on" : ""}" style="background:${swatchBg(c)}" data-pdc="${i}" title="${esc(c[0])}${colorStock(p, i) ? "" : " (hết hàng)"}" aria-label="${esc(c[0])}"></button>`).join("");
   $("#pdSizes").innerHTML = p.sizes.map((s, i) => `<button class="${stockOf(p, ci, i) ? "" : "ordz"} ${i === si ? "on" : ""}" data-pds="${i}" title="${stockOf(p, ci, i) ? "" : "Hết hàng sẵn – đặt order " + ORDER_DAYS + " ngày"}">${s}</button>`).join("");
   $("#sName").textContent = si === null ? "Chưa chọn" : p.sizes[si];
@@ -1067,6 +1113,16 @@ function totals() {
   const hasOrder = items.some(x => x.p.type === "order" || x.ord);
   return { items, sub, saved, count, total: sub, deposit: Math.ceil(sub / 2 / 1000) * 1000, hasOrder };
 }
+/* 34 tỉnh, thành phố từ 01/7/2025 (Nghị quyết 202/2025/QH15) – ghi kèm tỉnh cũ để khách dễ tìm */
+const PROVINCES = [
+  ["TP. Hồ Chí Minh", "Bình Dương, Bà Rịa – Vũng Tàu"], ["Hà Nội", ""], ["TP. Đà Nẵng", "Quảng Nam"], ["TP. Hải Phòng", "Hải Dương"], ["TP. Cần Thơ", "Sóc Trăng, Hậu Giang"], ["TP. Huế", ""],
+  ["An Giang", "Kiên Giang"], ["Bắc Ninh", "Bắc Giang"], ["Cà Mau", "Bạc Liêu"], ["Cao Bằng", ""], ["Đắk Lắk", "Phú Yên"], ["Điện Biên", ""], ["Đồng Nai", "Bình Phước"],
+  ["Đồng Tháp", "Tiền Giang"], ["Gia Lai", "Bình Định"], ["Hà Tĩnh", ""], ["Hưng Yên", "Thái Bình"], ["Khánh Hòa", "Ninh Thuận"], ["Lai Châu", ""], ["Lâm Đồng", "Đắk Nông, Bình Thuận"],
+  ["Lạng Sơn", ""], ["Lào Cai", "Yên Bái"], ["Nghệ An", ""], ["Ninh Bình", "Hà Nam, Nam Định"], ["Phú Thọ", "Vĩnh Phúc, Hòa Bình"], ["Quảng Ngãi", "Kon Tum"], ["Quảng Ninh", ""],
+  ["Quảng Trị", "Quảng Bình"], ["Sơn La", ""], ["Tây Ninh", "Long An"], ["Thái Nguyên", "Bắc Kạn"], ["Thanh Hóa", ""], ["Tuyên Quang", "Hà Giang"], ["Vĩnh Long", "Bến Tre, Trà Vinh"]];
+const provinceOptions = cur => `<option value="">– Chọn tỉnh / thành phố –</option>` + PROVINCES.map(([n, o], i) =>
+  (i === 0 ? `<optgroup label="Thành phố lớn">` : i === 6 ? `</optgroup><optgroup label="Các tỉnh (A → Z)">` : "") +
+  `<option value="${n}" ${n === cur ? "selected" : ""}>${n}${o ? ` (gồm ${o} cũ)` : ""}</option>`).join("") + `</optgroup>`;
 const lineLabel = x => `${x.p.sku} ${x.p.name} – ${x.p.colors[x.ci][0]} – Size ${x.p.sizes[x.si]}${x.p.type === "order" || x.ord ? ` (order ${ORDER_DAYS} ngày)` : ""}`;
 function renderCart() {
   const t = totals();
@@ -1245,8 +1301,8 @@ function checkout() {
       <label>Họ và tên *<input name="name" value="${esc(sv.name || "")}" placeholder="Nguyễn Văn A"></label>
       <label>Số điện thoại *<input name="phone" inputmode="tel" value="${esc(sv.phone || "")}" placeholder="09xx xxx xxx"></label>
       <label class="wide">ID TikTok hoặc tên Instagram *<input name="social" value="${esc(sv.social || "")}" placeholder="@tenban – dùng làm nội dung chuyển khoản"></label>
-      <label class="wide">Địa chỉ nhận hàng *<input name="addr" value="${esc(sv.addr || "")}" placeholder="Số nhà, đường, phường/xã, quận/huyện"></label>
-      <label class="wide">Tỉnh / Thành phố *<select name="city">${["", "TP. Hồ Chí Minh", "Hà Nội", "Đà Nẵng", "Hải Phòng", "Cần Thơ", "Bình Dương", "Đồng Nai", "Khánh Hòa", "Tỉnh/thành khác"].map(c => `<option ${c === sv.city ? "selected" : ""} value="${c}">${c || "— Chọn tỉnh/thành —"}</option>`).join("")}</select></label>
+      <label class="wide">Địa chỉ nhận hàng *<input name="addr" value="${esc(sv.addr || "")}" placeholder="Số nhà, tên đường, phường/xã (theo địa chỉ mới)"></label>
+      <label class="wide">Tỉnh / Thành phố *<select name="city">${provinceOptions(sv.city)}</select></label>
       <label class="wide">Ghi chú<textarea name="note" rows="2" placeholder="Ví dụ: giao giờ hành chính"></textarea></label>
       <div class="wide"><div style="font-size:12.5px;font-weight:600;margin-bottom:6px">Hình thức giao hàng</div>
         <div class="ship-opts">${Object.entries(SHIPS).map(([v, [n, s]], i) => `<label data-shipopt="${v}"><input type="radio" name="ship" value="${v}" ${i === 0 ? "checked" : ""}><span>${n}<small>${s}</small></span></label>`).join("")}</div>
@@ -1524,7 +1580,7 @@ async function loadStock() {
     });
     if (Array.isArray(j.promos)) {
       PROMOS = j.promos;
-      const b = PROMOS.find(x => x.banner && x.note); if (b) $(".promo").innerHTML = `🎁 ${esc(b.note)} – nhập mã <b>${esc(b.code)}</b> khi thanh toán`;
+
     }
     recalcFilters(); buildMenu(); renderMenu(); syncSaleOpt(); renderHero();
     renderHome(); renderShop(); renderCart(); const hm = location.hash.match(/^#sp-(.+)$/); if (hm && (!pageOpen() || !PD || PD.p.sku !== hm[1] || !bySku(hm[1]))) route(); else if (PD && pageOpen()) { PD.p = bySku(PD.p.sku) || PD.p; paintPD(); }
